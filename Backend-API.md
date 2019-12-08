@@ -91,3 +91,46 @@
 | type      | Integer | Loại user <b>`(1 : NGƯỜI DẠY; 2 : NGƯỜI HỌC)`</b>|
 
 - <b>Khi đăng ký thành công, response trả về giống với api Đăng Nhập => tự động đăng nhập người dùng với thông tin response.</b>
+
+## 3. API TEACHER 
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Content-type: application/json</li>
+</ul>
+
+## Request
+
+| Method | Path| Description| Response|
+| -----------|-----------|--------|--------|
+| GET | `/public/teachers`| Get all teacher| List`<TeacherEntity>`|
+| GET |`/public/teachers/{email}`| Get 1 teacher with {email}|`TeacherEntity`|
+
+### TeacherEntity
+| Field Name |Type    | Description|
+| -----------|--------|------------|
+| email      | String | email cuả user|
+| fullName   | String | Họ tên của user|
+| phoneNumber| String | SĐT của user|
+| address| String | Địa chỉ của user|
+| avatar      | String | Link ảnh đại diện|
+| pricePerHour      | Long| giá trên giờ|
+| canTeachingPlaces      | List`<String>` | Các địa chỉ có thể dạy|
+| selfDescription      | String | Tự giới thiệu|
+| skills      |  List`<String>`  | Các tag kỹ năng|
+| rating      | Float| Điểm đánh giá|
+
+## 4. API SKILL 
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Content-type: application/json</li>
+      <li>Method: GET</li>
+      <li>Path: <b>/public/skills</b></li>
+</ul>
+
+### SkillEntity
+| Field Name |Type    | Description|
+| -----------|--------|------------|
+| skillID      | Integer | ID cuả skill|
+| skillName   | String | tên của skill|
