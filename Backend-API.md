@@ -120,6 +120,54 @@
 | skills      |  List`<String>`  | Các tag kỹ năng|
 | rating      | Float| Điểm đánh giá|
 
+### Example
+```json
+{
+    "returnCode": 1,
+    "returnMessage": "Success",
+    "data": {
+        "tutors": [
+            {
+                "fullName": "ADMIN",
+                "phoneNumber": "0123456789",
+                "avatar": "https://www.speakingtigerbooks.com/wp-content/uploads/2017/05/default-avatar.png",
+                "email": "admin2@gmail.com",
+                "pricePerHour": 35000,
+                "canTeachingPlaces": [
+                    "Q5",
+                    "Q3",
+                    "Q10"
+                ],
+                "selfDescription": "test",
+                "skills": [
+                    "Python"
+                ],
+                "rating": 3.5,
+                "updDate": "2019-12-16T04:29:10.000Z"
+            },
+            {
+                "fullName": "ADMIN",
+                "phoneNumber": "0123456789",
+                "avatar": "https://www.speakingtigerbooks.com/wp-content/uploads/2017/05/default-avatar.png",
+                "email": "admin3@gmail.com",
+                "pricePerHour": 55000,
+                "canTeachingPlaces": [
+                    "Q1"
+                ],
+                "selfDescription": "test",
+                "skills": [
+                    "C++",
+                    "Math",
+                    "Physic"
+                ],
+                "rating": 4.8,
+                "updDate": "2019-12-16T04:29:09.000Z"
+            }
+        ]
+    }
+}
+```
+
 ## 4. API SKILL 
 
 <ul>
@@ -134,3 +182,85 @@
 | -----------|--------|------------|
 | skillID      | Integer | ID cuả skill|
 | skillName   | String | tên của skill|
+
+### Example
+```json
+{
+    "returnCode": 1,
+    "returnMessage": "Success",
+    "data": {
+        "skills": [
+            {
+                "skillID": 1,
+                "skillName": "C#"
+            },
+            {
+                "skillID": 2,
+                "skillName": "Java"
+            },
+            {
+                "skillID": 3,
+                "skillName": "Math"
+            }
+        ]
+    }
+}
+```
+
+## 5. API UPDATE INFO TEACHER
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Path: <code>/private/teachers/{email}</code></li>
+      <li>Method: POST</li>
+      <li>Content-type: application/json</li>
+</ul>
+
+### Request Body
+| Field Name |Type    | Description|
+| -----------|--------|------------|
+| fullName   | String | Họ tên của user|
+| phoneNumber| String | SĐT của user|
+| address| String | Địa chỉ của user|
+| avatar| String | Ảnh đại diện của user|
+| pricePerHour| Long | Giá dạy theo giờ|
+| skills| List`<String>` | Kỹ năng|
+| canTeachingPlaces| List`<String>` | Địa điểm có thể dạy|
+| selfDescription| String | Giới thiệu bản thân|
+
+- <b>Dữ liệu gửi đi theo kiểu FormData do có chứa File</b>
+
+## 6. API UPDATE INFO STUDENT
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Path: <code>/private/students/{email}</code></li>
+      <li>Method: POST</li>
+      <li>Content-type: application/json</li>
+</ul>
+
+### Request Body
+| Field Name |Type    | Description|
+| -----------|--------|------------|
+| fullName   | String | Họ tên của user|
+| phoneNumber| String | SĐT của user|
+| address| String | Địa chỉ của user|
+| avatar| String | Ảnh đại diện của user|
+
+- <b>Dữ liệu gửi đi theo kiểu FormData do có chứa File</b>
+
+## 7. API CHANGE PASSWORD
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>NGƯỜI DẠY: <code>/private/teachers/changepassword/{email}</code></li>
+      <li>NGƯỜI HỌC: <code>/private/students/changepassword/{email}</code></li>
+      <li>Method: POST</li>
+      <li>Content-type: application/json</li>
+</ul>
+
+### Request Body
+| Field Name |Type    | Description|
+| -----------|--------|------------|
+| oldPassword   | String | Mật khẩu cũ|
+| newPassword| String | Mật khẩu mới|
