@@ -119,6 +119,7 @@
 | selfDescription      | String | Tự giới thiệu|
 | skills      |  List`<String>`  | Các tag kỹ năng|
 | rating      | Float| Điểm đánh giá|
+| contracts | List`<ContractEntity>` | Danh sách các hợp đồng dạy|
 
 ### Example
 ```json
@@ -216,7 +217,7 @@
       <li>Content-type: application/json</li>
 </ul>
 
-### Request Body
+### Request Body & Response
 | Field Name |Type    | Description|
 | -----------|--------|------------|
 | fullName   | String | Họ tên của user|
@@ -230,6 +231,7 @@
 
 - <b>Dữ liệu gửi đi theo kiểu FormData do có chứa File</b>
 
+
 ## 6. API UPDATE INFO STUDENT
 
 <ul>
@@ -239,7 +241,7 @@
       <li>Content-type: application/json</li>
 </ul>
 
-### Request Body
+### Request Body & Response
 | Field Name |Type    | Description|
 | -----------|--------|------------|
 | fullName   | String | Họ tên của user|
@@ -264,3 +266,101 @@
 | -----------|--------|------------|
 | oldPassword   | String | Mật khẩu cũ|
 | newPassword| String | Mật khẩu mới|
+
+## 8. API hợp đồng
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/private/contracts/{contractID}`| |Get contract with {contractID}| `ContractEntity`|
+| GET |`private/contracts/teacher/{teacherEmail}`|| Get list contract of teacher {teacherEmail}|List`<ContractEntity>`|
+| GET |`private/contracts/student/{studentEmail}`|| Get list contract of student {studentEmail}|List`<ContractEntity>`|
+| POST| `private/contracts` | ContractEntity| Create new Contract| new `ContractEntity` |
+| PUT| `private/contracts/{contractID}`| {status}| Update status for contract {contractID} | updated `ContractEntity`|
+| PUT| `private/contracts/review/{contractID}`| {review, rating}| Update review for contract {contractID} | updated `ContractEntity`|
+| POST| `private/complaints` | {contractID, content}| Post new complaint about contract {contractID}| updated `ContractEntity` |
+
+### <b>ContractEntity</b>
+
+| Field Name  | Type   | Description  | Note|
+| ------------|--------| ------------|------|
+| contractID   | Integer | ID của hợp đồng| Ko cần gửi khi tạo|
+| teacherEmail   | String | Email người dạy|
+| studentEmail| String | Email người học|
+| subject| String | Môn học|
+| creationDate| String | Ngày tạo hợp đồng|Ko cần gửi khi tạo|
+| startDate| String | Ngày bắt đầu|
+| endDate   | String | Ngày kết thúc|
+| signedPrice   | Long | Giá khi ký hợp đồng|
+| totalHour| Integer | Tổng số giờ dạy|
+| totalPrice| Long | Tổng giá tiền của hợp đồng|
+| review| String | Nhận xét của người học về hợp đồng|Ko cần gửi khi tạo & Có thể null|
+| rating| Float | Điểm đánh giá của người học về hợp đồng|Ko cần gửi khi tạo & Có thể null|
+| status| Integer | Trạng thái hợp đồng|Ko cần gửi khi tạo|
+| complaintContent| String | Khiếu nại của người học về hợp đồng|Ko cần gửi khi tạo & Có thể null|
+| complaintStatus| Integer | Trạng thái của khiếu nại|Ko cần gửi khi tạo & Có thể null|
+
+- Các trạng thái có thể có của hợp đồng :
+```
+0 - HỦY
+1 - HOÀN TẤT
+2 - ĐANG CHỜ NGƯỜI DẠY ĐỒNG Ý
+3 - ĐANG DẠY
+```
+
+- Khi người học đăng ký học, người dạy chỉ có thể update trạng thái hợp đồng thành các status:  
+```
+0 - HỦY (TỪ CHỐI)
+3 - ĐANG DẠY (ĐỒNG Ý)
+```
+
+- Người học có thể update status thành:
+```
+0 - HỦY
+1 - HOÀN TẤT
+```
+
+### Example
+```json
+{
+    "returnCode": 1,
+    "returnMessage": "Success",
+    "data": [
+        {
+            "contractID": 2,
+            "teacherEmail": "icedestyn@gmail.com",
+            "studentEmail": "student2@gmail.com",
+            "subject": "Python",
+            "creationDate": "2019-12-17",
+            "startDate": "2019-12-17",
+            "endDate": "2019-12-31",
+            "signedPrice": 50000,
+            "totalHour": 10,
+            "totalPrice": 500000,
+            "review": null,
+            "rating": null,
+            "status": 2,
+            "updDate": "2019-12-17 14:25:56",
+            "complaintContent": "test",
+            "complaintStatus": 2
+        },
+        {
+            "contractID": 3,
+            "teacherEmail": "icedestyn@gmail.com",
+            "studentEmail": "student2@gmail.com",
+            "subject": "Python",
+            "creationDate": "2019-12-17",
+            "startDate": "2019-12-17",
+            "endDate": "2019-12-31",
+            "signedPrice": 50000,
+            "totalHour": 10,
+            "totalPrice": 500000,
+            "review": null,
+            "rating": null,
+            "status": 1,
+            "updDate": "2019-12-17 15:05:42",
+            "complaintContent": null,
+            "complaintStatus": null
+        }
+    ]
+}
+```
