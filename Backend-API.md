@@ -364,3 +364,95 @@
     ]
 }
 ```
+
+
+## 9. API chat
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/private/conversations?teacherEmail={teacherEmail}&studentEmail={studentEmail}`| |Get conversation between teacher & student| `{conversationID : Integer, messages: List<MessageEntity>}`|
+| GET |`private/conversations/teacher/{teacherEmail}`|| Get list conversation history of teacher {teacherEmail}|List`<ConversationEntity>`|
+| GET |`private/conversations/student/{studentEmail}`|| Get list conversation history of student {studentEmail}|List`<ConversationEntity>`|
+| POST| `private/conversations` | MessageEntity| Create new message| List`<MessageEntity>` |
+
+### <b>MessageEntity</b>
+
+| Field Name  | Type   | Description  | Note|
+| ------------|--------| ------------|------|
+| messageID   | Integer | ID của tin nhắn| Ko cần gửi khi tạo|
+| conversationID   | Integer | ID của cuộc trò chuyện|
+| sender| Integer | Người gửi tin nhắn `(1 - giáo viên / 2 - học sinh)`| Bằng với field Type của user|
+| message| String | Nội dung tin nhắn||
+| timestamp| String | Thời gian gửi tin nhắn|Ko cần gửi khi tạo|
+
+### <b>ConversationEntity</b>
+
+| Field Name  | Type   | Description  | 
+| ------------|--------| ------------|
+| conversationID   | Integer | ID của cuộc trò chuyện|
+| fullName| String |  Tên người chat|
+| avatar| String | Ảnh đại diện |
+| message| String | Tin nhắn gần nhất giữa 2 người|
+
+### Example
+```json
+{
+    "returnCode": 1,
+    "returnMessage": "Success",
+    "data": [
+        {
+            "conversationID": 4,
+            "fullName": "ADMIN",
+            "avatar": "https://www.speakingtigerbooks.com/wp-content/uploads/2017/05/default-avatar.png",
+            "message": "as asaaaaaaaaaaaaaaa sada"
+        },
+        {
+            "conversationID": 2,
+            "fullName": "ADMIN",
+            "avatar": "https://www.speakingtigerbooks.com/wp-content/uploads/2017/05/default-avatar.png",
+            "message": "tesasdt"
+        }
+    ]
+}
+```
+
+
+```json
+{
+    "returnCode": 1,
+    "returnMessage": "Success",
+    "data": {
+        "conversationID": 4,
+        "messages": [
+            {
+                "messageID": 13,
+                "conversationID": 4,
+                "sender": 2,
+                "message": "tesasdt",
+                "timestamp": "2019-12-20 19:37:46"
+            },
+            {
+                "messageID": 14,
+                "conversationID": 4,
+                "sender": 1,
+                "message": "as asdsad",
+                "timestamp": "2019-12-20 19:37:54"
+            },
+            {
+                "messageID": 15,
+                "conversationID": 4,
+                "sender": 1,
+                "message": "as asdsasad sada",
+                "timestamp": "2019-12-20 19:38:08"
+            },
+            {
+                "messageID": 16,
+                "conversationID": 4,
+                "sender": 2,
+                "message": "as asaaaaaaaaaaaaaaa sada",
+                "timestamp": "2019-12-20 19:38:14"
+            }
+        ]
+    }
+}
+```
